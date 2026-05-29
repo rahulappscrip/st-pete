@@ -1,10 +1,20 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { MobileCallBar } from "@/components/layout/MobileCallBar";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteScripts } from "@/components/layout/SiteScripts";
+import { TopBar } from "@/components/layout/TopBar";
 
 export const metadata: Metadata = {
   title: "We Buy Houses In St Petersburg FL | Cash Offer in 24 Hours",
   description:
     "Sell your St Petersburg house fast for cash. No repairs, no fees, no commissions.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -18,7 +28,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="no-js">{children}</body>
+      <body className="no-js">
+        <TopBar />
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+        <MobileCallBar />
+        <SiteScripts />
+      </body>
     </html>
   );
 }
